@@ -43,7 +43,12 @@ enum MKVConverter {
         let output = tempMP4("play")
         // 0:V = asli video (cover art nahi), 0:a? = SAARE audio
         let base = ["-y", "-i", input.path, "-map", "0:V:0", "-map", "0:a?"]
-        let audio = ["-c:a", "aac", "-b:a", "256k"]
+        // iPhone par chalne wala audio seedha copy (tez), warna AAC
+        let streams = FFprobeKit.getMediaInformation(input.path)?
+            .getMediaInformation()?.getStreams() as? [StreamInformation] ?? []
+        let codecs = streams.filter { $0.getType() == "audio" }.map { $0.getCodec() ?? "" }
+        let canCopy = codecs.allSatisfy { ["aac", "ac3", "eac3", "mp3", "alac"].contains($0) }
+        let audio = canCopy ? ["-c:a", "copy"] : ["-c:a", "aac", "-b:a", "256k"]
         let subtitles = [["-map", "0:s?", "-c:s", "mov_text"], ["-sn"]]
         let videos = [
             ["-c:v", "copy", "-tag:v", "hvc1"],
