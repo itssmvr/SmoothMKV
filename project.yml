@@ -1,0 +1,24 @@
+name: SmoothMKV
+options:
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  FFmpeg:
+    url: https://github.com/thalesfp/ffmpegkit-apple
+    exactVersion: 9.0.3
+targets:
+  SmoothMKV:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: FFmpeg
+        product: FFmpegKit
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.smoothmkv
+        SWIFT_VERSION: "5.0"

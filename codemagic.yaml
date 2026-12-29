@@ -1,0 +1,10 @@
+workflows:
+  ios:
+    name: SmoothMKV unsigned IPA
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - bash build.sh
+    artifacts:
+      - SmoothMKV.ipa
